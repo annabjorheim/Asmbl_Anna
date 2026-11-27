@@ -96,7 +96,7 @@ def check_versions_doc(version_output):
         run_command(['bwa 2>&1 | grep Version | sed "s/^/bwa\t/g" >> versions_',version_output,'.txt'], shell=True)     ##Check for empty results, skip
         run_command(['samtools --version | grep samtools >> versions_',version_output,'.txt'], shell=True)    ##Check for empty results, skip
         run_command(['picard 2>&1 SamFormatConverter --version | sed "s/^/picard\t/g" >> versions_',version_output,'.txt'], shell=True)     ##Check for empty results, skip
-        run_command(['kleborate --version >> versions_',version_output,'.txt'], shell=True)     ##Check for empty results, skip
+        run_command(['kleborate_v2 --version >> versions_',version_output,'.txt'], shell=True)     ##Check for empty results, skip
 
     except:
         logging.exception("Could not check versions of programs.")
@@ -437,7 +437,7 @@ def main():
             logging.info("Running Kleborate on your samples")
             try:
                 koutfile=(current_dir+'analyses/Kleborate_'+todays_date+'.txt') 
-                run_command(['kleborate --all -a ',current_dir,'fasta/*fasta -o ',koutfile], shell= True) 
+                run_command(['kleborate_v2 --all -a ',current_dir,'fasta/*fasta -o ',koutfile], shell= True) 
             except:
                 print("Kleborate failed, do you have kleborate in your path?")
                 pass
